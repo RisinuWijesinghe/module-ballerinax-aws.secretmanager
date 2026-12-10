@@ -8,7 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Add the `proxy`, `secureSocket`, `timeout`, `retryConfig` and `poolConfig` client settings to `ConnectionConfig` by including the shared `aws:ClientConfig` record. They apply to the Secrets Manager client and the STS/SSO credential calls.
+- Bundle `commons-codec`, which the SDK's HTTP client needs for proxy authentication.
 - Add examples for AWS secrets manager usage
+
+### Changed
+- Upgrade the AWS SDK for Java to 2.42.0 and `ballerinax/aws` to 1.2.0.
 
 ## [1.0.0] - 2026-09-01 
 
