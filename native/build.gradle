@@ -59,6 +59,7 @@ test {
         enabled = true
         destinationFile = layout.buildDirectory.file("coverage-reports/jacoco.exec").get().asFile
         includeNoLocationClasses = true
+        excludes = ['jdk.internal.*']
     }
 }
 
