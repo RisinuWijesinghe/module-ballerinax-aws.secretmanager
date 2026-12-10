@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Add examples for AWS secrets manager usage
 
 ### Changed
+- Requires Ballerina Swan Lake Update 13 (2201.13.0) or later, as `ballerinax/aws` 1.2.0 does.
 - Upgrade the AWS SDK for Java to 2.42.0 and `ballerinax/aws` to 1.2.0.
 
 ## [1.0.0] - 2026-09-01 
