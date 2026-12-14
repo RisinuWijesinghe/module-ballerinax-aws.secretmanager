@@ -33,6 +33,7 @@ public isolated client class Client {
     # + return - A `secretmanager:Error` if the initialization failed
     public isolated function init(*ConnectionConfig configs) returns Error? {
         aws:logInsecureClientConfig(configs?.secureSocket, "aws.secretmanager");
+        aws:logInsecureClientConfig(configs?.credentialProviderConfig?.secureSocket, "aws.secretmanager");
         return self.externInit(configs);
     }
 

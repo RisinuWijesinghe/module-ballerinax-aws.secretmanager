@@ -40,6 +40,8 @@ public record ConnectionConfig(Region region, AwsCredentialsProvider credentials
     private static final BString CONNECTION_CONFIG_REGION = StringUtils.fromString("region");
     private static final BString CONNECTION_CONFIG_AUTH_CONFIG = StringUtils.fromString("auth");
     private static final BString CONNECTION_CONFIG_ENDPOINT = StringUtils.fromString("endpoint");
+    private static final BString CONNECTION_CONFIG_CREDENTIAL_PROVIDER_CONFIG =
+            StringUtils.fromString("credentialProviderConfig");
 
     public ConnectionConfig(BMap<BString, Object> bConnectionConfig) {
         this(bConnectionConfig, ClientSettings.from(bConnectionConfig));
@@ -48,7 +50,8 @@ public record ConnectionConfig(Region region, AwsCredentialsProvider credentials
     // The settings are validated first, and the credential provider's STS/SSO calls use them too.
     private ConnectionConfig(BMap<BString, Object> bConnectionConfig, ClientSettings settings) {
         this(getRegion(bConnectionConfig),
-                ProviderFactory.buildProvider(bConnectionConfig.get(CONNECTION_CONFIG_AUTH_CONFIG), settings),
+                ProviderFactory.buildProvider(bConnectionConfig.get(CONNECTION_CONFIG_AUTH_CONFIG),
+                        credentialProviderSettings(bConnectionConfig, settings)),
                 getEndpointConfig(bConnectionConfig), settings);
     }
 
@@ -60,5 +63,14 @@ public record ConnectionConfig(Region region, AwsCredentialsProvider credentials
     private static BMap<BString, Object> getEndpointConfig(BMap<BString, Object> bConnectionConfig) {
         // The `endpoint` field is optional; null when not configured.
         return (BMap<BString, Object>) bConnectionConfig.getMapValue(CONNECTION_CONFIG_ENDPOINT);
+    }
+
+    // The settings of the credential provider's STS/SSO clients: `credentialProviderConfig` as given when it is set,
+    // otherwise the connection's own settings
+    @SuppressWarnings("unchecked")
+    static ClientSettings credentialProviderSettings(BMap<BString, Object> bConnectionConfig, ClientSettings settings) {
+        BMap<BString, Object> providerConfig =
+                (BMap<BString, Object>) bConnectionConfig.getMapValue(CONNECTION_CONFIG_CREDENTIAL_PROVIDER_CONFIG);
+        return providerConfig == null ? settings : ClientSettings.from(providerConfig);
     }
 }
