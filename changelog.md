@@ -8,7 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
-- Add the `proxy`, `secureSocket`, `timeout`, `retryConfig` and `poolConfig` client settings to `ConnectionConfig` by including the shared `aws:ClientConfig` record. They apply to the Secrets Manager client and the STS/SSO calls of the assume-role, web identity and SSO credential options. ([Restore proxy, TLS and other client settings in the AWS connectors](https://github.com/ballerina-platform/ballerina-library/issues/10074))
+- Add the `proxy`, `secureSocket`, `timeout`, `retryConfig` and `poolConfig` client settings to `ConnectionConfig` by including the shared `aws:ClientConfig` record. They apply to the Secrets Manager client and, unless `credentialProviderConfig` is set, the STS/SSO calls of the assume-role, web identity and SSO credential options. ([Restore proxy, TLS and other client settings in the AWS connectors](https://github.com/ballerina-platform/ballerina-library/issues/10074))
 - Add `credentialProviderConfig` to `ConnectionConfig`: client settings for the STS and SSO calls of the credential provider, used as given instead of the connection's settings when set
 
 ### Changed
