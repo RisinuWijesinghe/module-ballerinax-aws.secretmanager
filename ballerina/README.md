@@ -123,7 +123,7 @@ secretmanager:Client secretmanager = check new ({
 });
 ```
 
-Invalid values (for example an out-of-range proxy port, an unreadable certificate file or a negative timeout) are returned as a `secretmanager:Error` at initialization. Setting `secureSocket.enable` to `false` turns off all certificate checks, and setting `secureSocket.verifyHostName` to `false` skips only the host name check. Either logs a warning under the `ballerinax/aws.secretmanager` module after the client is created; use them only for local development and testing. The same setting in `credentialProviderConfig.secureSocket` logs its own warning, whatever the `auth`. See the [`ballerinax/aws` specification](https://github.com/ballerina-platform/module-ballerinax-aws/blob/master/docs/spec/spec.md) for the full details of each setting.
+Invalid values (for example an out-of-range proxy port, an unreadable certificate file or a negative timeout) are returned as a `secretmanager:Error` at initialization. Setting `secureSocket.enable` to `false` turns off all certificate checks, and setting `secureSocket.verifyHostName` to `false` skips only the host name check. Use them only for local development and testing. See the [`ballerinax/aws` specification](https://github.com/ballerina-platform/module-ballerinax-aws/blob/master/docs/spec/spec.md) for the full details of each setting.
 
 ## Examples
 
